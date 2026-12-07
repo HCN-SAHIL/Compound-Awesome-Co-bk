@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-serif: Georgia;
+    --font-sans: Arial;
+    --font-mono: Consolas;
+  }
+
+  html {
+    background-color: #f4ede2;
+    color: #1e1916;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #f4ede2;
+    color: #1e1916;
+    /* Subtle aged paper grain & workbench dot-rule */
+    background-image:
+      radial-gradient(rgba(140, 98, 57, 0.065) 1px, transparent 0),
+      linear-gradient(180deg, rgba(182, 134, 66, 0.03) 0%, rgba(154, 63, 36, 0.03) 100%);
+    background-size: 22px 22px, 100% 100%;
+  }
+
+  ::selection {
+    background-color: #9a3f24;
+    color: #faf6f0;
+  }
+}
+
+@layer components {
+  /* Specimen / Workshop Tag Card — slow, physical swing/settle feel */
+  .workshop-card {
+    @apply bg-parchment-50 border border-parchment-300 shadow-[4px_4px_0px_0px_rgba(30,25,22,0.14)] transition-all duration-300 ease-out;
+  }
+
+  .workshop-card:hover {
+    @apply border-brass-500 shadow-[6px_7px_0px_0px_rgba(124,45,18,0.22)] -translate-y-0.5 rotate-[-0.35deg];
+  }
+
+  .stitched-panel {
+    @apply bg-parchment-50 border-2 border-dashed border-brass-600/50 p-6;
+  }
+
+  .workshop-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-rust-600 text-parchment-50 border border-iron-900 px-6 py-3 font-mono text-xs uppercase tracking-[0.18em] shadow-[3px_3px_0px_0px_#1E1916] hover:bg-rust-700 active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_0px_#1E1916] transition-all duration-200;
+  }
+
+  .workshop-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 bg-parchment-100 text-iron-900 border border-iron-800 px-6 py-3 font-mono text-xs uppercase tracking-[0.18em] shadow-[3px_3px_0px_0px_rgba(30,25,22,0.25)] hover:bg-parchment-200 transition-all duration-200;
+  }
+
+  /* Stamped Maker's Mark badge (no pill shapes) */
+  .guild-stamp {
+    @apply inline-flex items-center gap-1.5 border-2 border-rust-700/75 bg-rust-600/10 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-rust-700 rotate-[-0.75deg];
+  }
+
+  .makers-mark {
+    @apply inline-block border border-iron-900/70 bg-parchment-200 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.16em] text-iron-900;
+  }
+}
